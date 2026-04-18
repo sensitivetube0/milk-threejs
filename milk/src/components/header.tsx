@@ -35,18 +35,18 @@ export function Header(){
     }, [navOpen])
 
     return (
-        <header className="w-full py-6 max-sm:px-6 text-center text-xl font-bold flex items-center bg-secondary animate-color">
-            <div className="w-20 h-20 mr-auto">
+        <header className="w-full py-6 max-sm:px-6 text-center text-xl font-bold flex items-center bg-primary-400 animate-color relative z-10 header-scroll dark:bg-primary-900">
+            <Link to='/' className="w-20 h-20 mr-auto">
             <Logo />
-            </div>
+            </Link>
             {!isMobile ? <nav className="gap-6 hidden md:flex px-6">
-                    <Link className="" to="/about">Locations</Link>
-                    <Link className="" to="/about">Recipes</Link>
+                    <Link to='/' hash="#locations">Locations</Link>
+                    <Link className="" to="/recipes">Recipes</Link>
                     <Link className="" to="/about">About us</Link>
                 </nav> : <BurgerMenu onClick={() => openNav()}classes="mr-6"/>}
             {navOpen && isMobile && <nav className="absolute top-30 right-0 h-full bg-primary flex flex-col items-center gap-8 py-4 animate-fadeIn px-6 mobile-nav translate-x-30 animate">
                     <a className="" href="#locations" onClick={() => setNavOpen(false)}>Locations</a>
-                    <Link className="" to="/about" onClick={() => setNavOpen(false)}>Recipes</Link>
+                    <Link className="" to="/recipes" onClick={() => setNavOpen(false)}>Recipes</Link>
                     <Link className="" to="/about" onClick={() => setNavOpen(false)}>About us</Link>
                 </nav>}
         </header>

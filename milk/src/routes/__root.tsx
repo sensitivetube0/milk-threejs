@@ -12,17 +12,18 @@ function RootComponent() {
   return (
     <>
       <Outlet />
-      <TanStackDevtools
+      {/* <TanStackDevtools
         config={{
           position: 'bottom-right',
-        }}
-        plugins={[
-          {
+        }} 
+         plugins={[
+           {
             name: 'TanStack Router',
-            render: <TanStackRouterDevtoolsPanel />,
-          },
-        ]}
-      />
+             render: <TanStackRouterDevtoolsPanel />,  
+           },
+         ]}
+        
+      />*/}
     </>
   )
 }
