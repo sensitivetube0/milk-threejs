@@ -5,9 +5,9 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/app.ts",
-    "build": "tsc",
-    "start": "node dist/app.js"
+  "dev": "tsx watch src/app.ts",
+  "build": "tsc --noEmit", 
+  "start": "tsx src/app.ts"
   },
   "keywords": [],
   "author": "",
@@ -16,8 +16,6 @@
   "dependencies": {
     "@packages/database": "workspace:*",
     "@packages/zod-schemas": "workspace:*",
-    "@types/multer": "^2.1.0",
-    "@types/sqlite3": "^5.1.0",
     "cloudinary": "^2.9.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
@@ -27,7 +25,9 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/multer": "^2.1.0",
     "@types/node": "^22.19.17",
+    "tsup": "^8.5.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3"
   }
