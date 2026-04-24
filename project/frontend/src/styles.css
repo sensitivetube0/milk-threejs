@@ -1,0 +1,118 @@
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
+@font-face {
+  font-family: farmilo;
+  src: url("../public/Farmilo-Regular.woff") 
+  format("woff");
+}
+
+
+@theme {
+  --breakpoint-xs: 23rem;
+    --font-farmilo:farmilo, system-ui, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --color-secondary-300:#E3BE95;
+    --color-secondary-400:#F3C796;
+     --color-secondary-700:#F0A95B;
+    --color-secondary-800:#F4A246;
+    --color-secondary-900:#F29023;
+
+    --color-neutral-100:#d7ece8;
+    --color-neutral-800:#292B2F;
+    --color-neutral-900:#17191D;
+
+
+    --color-primary-300:#B9D5F4;
+    --color-primary-400:#96C2F3;
+    --color-primary-700:#73B0F3;
+   
+    --color-primary-900:#4696EF;
+
+}
+/* BDD6F3 */
+:root {
+  --primary: #B9D5F4;
+  --text-primary:#17191D;
+  --sea-ink: #173a40;
+  --sea-ink-soft: #416166;
+  --lagoon: #4fb8b2;
+  --lagoon-deep: #328f97;
+  --palm: #2f6a4a;
+  --sand: #e7f0e8;
+  --foam: #f3faf5;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --line: rgba(23, 58, 64, 0.14);
+  --inset-glint: rgba(255, 255, 255, 0.82);
+  --kicker: rgba(47, 106, 74, 0.9);
+  --bg-base: #e7f3ec;
+  --header-bg: rgba(251, 255, 248, 0.84);
+  --chip-bg: rgba(255, 255, 255, 0.8);
+  --chip-line: rgba(47, 106, 74, 0.18);
+  --link-bg-hover: rgba(255, 255, 255, 0.9);
+  --hero-a: rgba(79, 184, 178, 0.36);
+  --hero-b: rgba(47, 106, 74, 0.2);
+}
+
+html.dark{
+  --primary: #292B2F;
+  --text-primary:#d7ece8;
+  --sea-ink: #d7ece8;
+  --sea-ink-soft: #afcdc8;
+  --lagoon: #60d7cf;
+  --lagoon-deep: #8de5db;
+  --palm: #6ec89a;
+  --sand: #0f1a1e;
+  --foam: #101d22;
+  --surface: rgba(16, 30, 34, 0.8);
+  --surface-strong: rgba(15, 27, 31, 0.92);
+  --line: rgba(141, 229, 219, 0.18);
+  --inset-glint: rgba(194, 247, 238, 0.14);
+  --kicker: #b8efe5;
+  --bg-base: #0a1418;
+  --header-bg: rgba(10, 20, 24, 0.8);
+  --chip-bg: rgba(13, 28, 32, 0.9);
+  --chip-line: rgba(141, 229, 219, 0.24);
+  --link-bg-hover: rgba(24, 44, 49, 0.8);
+  --hero-a: rgba(96, 215, 207, 0.18);
+  --hero-b: rgba(110, 200, 154, 0.12);
+}
+
+
+/* /* .bg-secondary {
+  background-color: var(--secondary-primary);
+} 
+.text-primary {
+  color: var(--text-primary);
+} */
+
+.animate-color {
+  @apply transition-colors duration-600 delay-50 ease-in;
+}
+
+/* .bg-secondary-color {
+  background-color: var(--secondary-color);
+} */
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app
+{
+    background:var(--primary);
+    color: var(--text-primary);
+    transition: background-color .6s ease;
+    /* overflow-x: hidden; */
+    min-height: 100dvh;
+    height:auto;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+

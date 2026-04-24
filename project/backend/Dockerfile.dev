@@ -1,0 +1,32 @@
+FROM node:20-alpine
+
+RUN apk add --no-cache \
+    python3 \
+    make \
+    g++ \
+    sqlite-dev \
+    libc6-compat
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+WORKDIR /app
+ENV PATH /app/node_modules/.bin:$PATH
+
+
+COPY pnpm-lock.yaml package.json pnpm-workspace.yaml ./
+
+COPY ./packages/zod-schemas/package.json ./packages/zod-schemas/
+COPY ./packages/database/package.json ./packages/database/
+COPY ./project/backend/package.json ./project/backend/
+
+
+
+    
+RUN pnpm install --frozen-lockfile
+
+COPY ./packages ./packages/
+COPY ./project/backend ./project/backend/
+
+EXPOSE 3001
+WORKDIR /app/project/backend
+CMD ["pnpm", "run", "dev"]
